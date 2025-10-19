@@ -5,6 +5,7 @@ services:
     container_name: elasticsearch-rag-1
     hostname: elasticsearch-rag-1
     restart: unless-stopped
+    network_mode: "host"
     
     environment:
       # Cluster settings
@@ -58,9 +59,3 @@ services:
       retries: 5
       start_period: 60s
     
-    networks:
-      - rag-network
-
-networks:
-  rag-network:
-    driver: bridge
